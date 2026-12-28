@@ -171,6 +171,11 @@ main.ft .section > h2 {
   text-align: center;
 }
 
+/* Cards that stand alone in their generation are all equally wide */
+.ft-row[style="--n: 1"] .ft-card {
+  width: 100%;
+}
+
 .ft-card.ft-main {
   border-color: var(--accent);
 }
@@ -189,6 +194,34 @@ main.ft .section > h2 {
   width: 140px;
   height: 140px;
   border: 0;
+}
+
+/* Generation characters (generation_names.html), as a watermark from the 61st
+   generation on: to the right of the tree, or inside the card on narrow screens.
+   They are pictures, so they look the same without a calligraphy font. */
+.ft-row {
+  position: relative;
+}
+
+.ft-generation {
+  position: absolute;
+  left: calc(100% + 0.5rem);
+  top: 50%;
+  width: 6rem;
+  height: 6rem;
+  transform: translateY(-50%);
+  opacity: 0.13;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.ft-current .ft-generation {
+  opacity: 0.8;
+}
+
+.ft-more {
+  margin: 0.3rem 0 0;
+  font-size: 0.95rem;
 }
 
 .ft-num {
@@ -257,17 +290,20 @@ main.ft .section > h2 {
   text-wrap: balance;
 }
 
+/* Blue cards: Yanzi and the present generation. Only Yanzi's is larger. */
 .ft-card.ft-key {
-  max-width: 30rem;
-  padding: 0.8rem 1.2rem 0.9rem;
   background: var(--accent);
 }
 
-.ft-key .ft-name {
+.ft-card.ft-founder {
+  padding: 0.8rem 1rem 0.9rem;
+}
+
+.ft-founder .ft-name {
   font-size: 1.4rem;
 }
 
-.ft-key .ft-num {
+.ft-founder .ft-num {
   font-size: 1.4rem;
 }
 
@@ -392,6 +428,27 @@ main.ft .section > h2 {
 
 /* No free margin: a slim rail in the gutter, with the year turned sideways */
 @media (max-width: 1139px) {
+  .ft-card.ft-main {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .ft-generation,
+  .ft-current .ft-generation {
+    z-index: -1;
+    left: auto;
+    right: 0;
+    width: 5rem;
+    height: 5rem;
+    opacity: 0.12;
+  }
+
+  .ft-key .ft-generation {
+    filter: invert(1) brightness(2);
+    opacity: 0.25;
+  }
+
   main.ft {
     padding-left: 2.4rem;
   }
@@ -500,7 +557,7 @@ main.ft .ft-era {
     font-size: 0.95rem;
   }
 
-  .ft-key .ft-name {
+  .ft-founder .ft-name {
     font-size: 1.25rem;
   }
 

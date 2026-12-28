@@ -1,0 +1,122 @@
+/* Generation names page (generation_names.html) */
+
+.gn h1 {
+  margin-bottom: 1rem;
+}
+
+.gn > p {
+  max-width: 44rem;
+}
+
+.gn .section {
+  border-top: 0;
+  padding: 1.75rem 0 0;
+}
+
+.gn-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.gn-grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.45rem 0.15rem 0.55rem;
+  border: 1px solid #c3cad4;
+  border-radius: 6px;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.gn-num {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calligraphy as pictures (images/family/generations/), one per generation */
+.gn-char {
+  width: 100%;
+  max-width: 4rem;
+  height: auto;
+}
+
+.gn-now .gn-char {
+  filter: invert(1) brightness(2);
+}
+
+.gn-py {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.gn-name {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+html[lang="zh"] .gn-name {
+  font-size: 0.88rem;
+}
+
+/* The present generation */
+.gn-grid .gn-now {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.gn-now > *,
+html .gn-now .gn-name {
+  color: #fff;
+}
+
+.gn-note {
+  max-width: 44rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.gn-scan {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 1.25rem;
+}
+
+.gn-scan img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.gn-scan blockquote {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.9;
+}
+
+@media (max-width: 760px) {
+  .gn-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .gn-scan {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .gn-scan img {
+    max-width: 260px;
+  }
+}
