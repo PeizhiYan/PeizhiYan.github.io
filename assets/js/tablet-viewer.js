@@ -83,6 +83,10 @@
         viewer.remove();
         reject(new Error("The model could not be shown"));
       });
+      // Replaces the viewer's invisible centre mark, which would block sideways swipes
+      const mark = document.createElement("span");
+      mark.slot = "pan-target";
+      viewer.appendChild(mark);
       stage.appendChild(viewer);
     });
   };

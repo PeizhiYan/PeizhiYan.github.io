@@ -187,6 +187,10 @@ html .gn-now .gn-name {
   color: var(--muted);
 }
 
+.gn-place {
+  display: block;
+}
+
 .gn-tablet blockquote {
   margin: 0 0 1rem;
   font-family: var(--serif);
@@ -225,6 +229,13 @@ html .gn-now .gn-name {
   .gn-tablet-grid {
     grid-template-columns: 1fr;
     gap: 1.25rem;
+  }
+
+  /* Leaves room on both sides to scroll the page with a thumb */
+  .gn-stage {
+    width: 72%;
+    max-width: 20rem;
+    margin-inline: auto;
   }
 
   .gn-scan {
