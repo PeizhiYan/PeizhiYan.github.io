@@ -82,6 +82,7 @@ main.ft .section > h2 {
 
 .ft-fold > summary h2 {
   margin: 0;
+  text-wrap: balance;
 }
 
 .ft-fold > summary::after {
@@ -515,6 +516,80 @@ main.ft .ft-era {
   margin-top: -0.3rem;
 }
 
+/* Line drawings of objects of each period (images/family/eras/): small beside a
+   folded title; large beside the tree, following the scroll, when it is open */
+.ft-relic {
+  position: absolute;
+  right: calc(100% - 0.6rem);
+  top: 50%;
+  width: 3.4rem;
+  height: 3.4rem;
+  object-fit: contain;
+  transform: translateY(-50%);
+  opacity: 0.27;
+}
+
+.ft-fold > summary:hover .ft-relic {
+  opacity: 0.6;
+}
+
+.ft-scene {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .ft-fold[open] > summary .ft-relic {
+    display: none;
+  }
+
+  .ft-era {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .ft-scene {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    top: 3.5rem;
+    bottom: 2rem;
+    left: 0;
+    width: 15.5rem;
+  }
+
+  .ft-scene figure {
+    position: sticky;
+    top: calc(50vh - 9rem);
+    margin: 0;
+    text-align: center;
+  }
+
+  .ft-scene img {
+    width: 100%;
+    height: auto;
+    max-height: 19rem;
+    object-fit: contain;
+    opacity: 0.11;
+  }
+
+  .ft-scene figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .ft-scene a {
+    color: var(--faint);
+    opacity: 0.55;
+  }
+
+  .ft-scene a:hover,
+  .ft-scene a:focus-visible {
+    color: var(--accent);
+    opacity: 1;
+  }
+}
+
 .ft-head.ft-about {
   padding-top: 0;
 }
@@ -535,6 +610,31 @@ main.ft .ft-era {
 }
 
 @media (max-width: 640px) {
+  /* The drawings line up at the left edge, whatever the length of the title */
+  .ft-fold {
+    position: relative;
+  }
+
+  .ft-era .ft-fold > summary {
+    position: static;
+    padding: 0.6rem 2.3rem;
+  }
+
+  .ft-era .ft-fold > summary::after {
+    position: static;
+    flex: none;
+    margin: 0 -1.1rem 0 0; /* keeps the title centred on the trunk */
+  }
+
+  .ft-relic {
+    right: auto;
+    left: 0;
+    top: auto; /* centred on the title by the flex row */
+    width: 2.4rem;
+    height: 2.4rem;
+    transform: none;
+  }
+
   main.ft {
     padding-left: 1.7rem;
     padding-right: 0.6rem;
