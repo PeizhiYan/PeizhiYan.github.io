@@ -307,6 +307,25 @@ main.ft .section > h2 {
   color: #fff;
 }
 
+/* The generation the timeline points at (set by family-timeline.js) */
+.ft-card.ft-main {
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ft-card.ft-current {
+  background: #e6eefa;
+  box-shadow: 0 0 0 3px rgba(26, 74, 138, 0.3);
+}
+
+.ft-card.ft-key.ft-current {
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(26, 74, 138, 0.3);
+}
+
+.ft-fold > summary.ft-current h2 {
+  color: var(--accent);
+}
+
 /* Timeline rail, fixed at the left (assets/js/family-timeline.js) */
 .ft-time {
   position: fixed;
@@ -487,6 +506,16 @@ main.ft .ft-era {
 
   .ft-note {
     font-size: 0.8rem;
+  }
+
+  .ft-portrait {
+    width: 80px;
+    height: 80px;
+  }
+
+  .ft-key .ft-portrait {
+    width: 96px;
+    height: 96px;
   }
 
   /* Four across is tight on a phone */

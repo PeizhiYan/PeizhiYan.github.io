@@ -1,4 +1,5 @@
-// Timeline rail on family_tree.html: shows the time of the generation in view.
+// Timeline rail on family_tree.html: shows the time of the generation in view
+// and highlights its card.
 // Reads the data-year attribute of the main-line cards (negative = BC).
 (function () {
   const rail = document.getElementById("ftTime");
@@ -20,6 +21,7 @@
   const ticks = Array.from(rail.querySelectorAll(".ft-tick"));
 
   let points = [];
+  let current = null; // the card (or folded title) highlighted now
 
   function measure() {
     const middle = (el) => {
@@ -31,12 +33,13 @@
     cards.forEach(function (card) {
       const fold = card.closest("details:not([open])");
       if (!fold) {
-        points.push({ y: middle(card), year: Number(card.dataset.year) });
+        points.push({ y: middle(card), year: Number(card.dataset.year), el: card });
       } else if (fold !== lastFold && !fold.closest("#before")) {
         // A folded era counts once, at its title, with the middle of its years.
         // "Before Yanzi" is skipped while folded, so the page starts at Yanzi.
         const years = Array.from(fold.querySelectorAll("[data-year]"), (c) => Number(c.dataset.year));
-        points.push({ y: middle(fold.querySelector("summary")), year: (years[0] + years[years.length - 1]) / 2 });
+        const title = fold.querySelector("summary");
+        points.push({ y: middle(title), year: (years[0] + years[years.length - 1]) / 2, el: title });
       }
       lastFold = fold;
     });
@@ -45,11 +48,19 @@
 
   function update() {
     if (!points.length) return;
-    // The reading line moves from the top to the bottom of the window as the
-    // page scrolls, so that the first and last generations are both reached.
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
-    const line = window.scrollY + progress * window.innerHeight;
+    // The reading line sits near the middle of the window. It slides down from
+    // the top at the start of the page and on to the bottom at the end, so that
+    // the first and last generations are both reached.
+    const height = window.innerHeight;
+    const max = Math.max(document.documentElement.scrollHeight - height, 1);
+    const scroll = Math.min(Math.max(window.scrollY, 0), max);
+    const mid = height * 0.45;
+    const start = Math.min(mid, max * 0.45);
+    const end = Math.min(height - mid, max * 0.55);
+    let offset = mid;
+    if (scroll < start) offset = (mid * scroll) / start;
+    else if (scroll > max - end) offset = height - ((height - mid) * (max - scroll)) / end;
+    const line = scroll + offset;
 
     let year = points[points.length - 1].year;
     if (line <= points[0].y) {
@@ -64,6 +75,14 @@
         }
       }
     }
+    // Highlight the card nearest to the reading line
+    const nearest = points.reduce((a, b) => (Math.abs(b.y - line) < Math.abs(a.y - line) ? b : a)).el;
+    if (nearest !== current) {
+      if (current) current.classList.remove("ft-current");
+      nearest.classList.add("ft-current");
+      current = nearest;
+    }
+
     now.style.top = place(year);
     // Hide a tick label while the marker is over it
     ticks.forEach(function (tick) {
@@ -86,5 +105,6 @@
   // Re-measure when the layout changes: resize, fonts loading, unfolding
   new ResizeObserver(measure).observe(document.getElementById("main-content"));
   window.addEventListener("resize", measure);
+  document.addEventListener("toggle", measure, true); // a section was folded or unfolded
   measure();
 })();
