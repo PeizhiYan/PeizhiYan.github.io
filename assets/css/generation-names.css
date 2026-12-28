@@ -231,11 +231,15 @@ html .gn-now .gn-name {
     gap: 1.25rem;
   }
 
-  /* Leaves room on both sides to scroll the page with a thumb */
+  /* Full width, but never taller than the screen, so the page can be scrolled past */
   .gn-stage {
-    width: 72%;
-    max-width: 20rem;
-    margin-inline: auto;
+    width: 100%;
+    max-height: 75vh;
+    max-height: 75svh;
+  }
+
+  .gn-stage img {
+    object-fit: contain;
   }
 
   .gn-scan {
