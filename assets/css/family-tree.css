@@ -1,5 +1,16 @@
 /* Family Tree page (family_tree.html) */
 
+/* Both languages are in the page; family_tree.html?lang=zh shows the Chinese */
+html:not([lang="zh"]) .ft .ft-zh,
+html[lang="zh"] .ft .ft-en {
+  display: none;
+}
+
+html[lang="zh"] .ft-main .ft-name [lang="zh"] {
+  font-weight: 600;
+}
+
+
 main.ft .section {
   border-top: 0;
   padding: 1.5rem 0 0;
@@ -180,12 +191,13 @@ main.ft .section > h2 {
   line-height: 1.35;
 }
 
-.ft-name span {
+.ft-name [lang="zh"] {
   display: inline-block;
 }
 
 /* A character missing from most fonts, built from its two halves */
 .ft-name .ft-char {
+  display: inline-block;
   position: relative;
   width: 1em;
   height: 1em;
@@ -212,8 +224,13 @@ main.ft .section > h2 {
   font-weight: 600;
 }
 
-.ft-main .ft-name span {
+.ft-main .ft-name [lang="zh"] {
   font-weight: 400;
+}
+
+.ft-main .ft-name .ft-char,
+.ft-main .ft-name .ft-char i {
+  font-weight: inherit;
 }
 
 .ft-note {
@@ -365,6 +382,11 @@ main.ft .section > h2 {
     transform: translate(-50%, -50%) rotate(180deg);
     writing-mode: vertical-rl;
     font-size: 0.8rem;
+  }
+
+  /* Chinese characters stand upright in vertical text */
+  html[lang="zh"] .ft-now span {
+    transform: translate(-50%, -50%);
   }
 }
 

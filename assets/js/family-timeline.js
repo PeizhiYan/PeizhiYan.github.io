@@ -8,7 +8,9 @@
   const START = -1050;
   const END = 2000;
   const place = (year) => ((year - START) / (END - START)) * 100 + "%";
-  const label = (year) => (year < 0 ? -year + " BC" : year < 100 ? "AD " + Math.max(year, 1) : String(year));
+  const label = document.documentElement.lang === "zh"
+    ? (year) => (year < 0 ? "前" + -year + "年" : (year < 100 ? "公元" + Math.max(year, 1) : year) + "年")
+    : (year) => (year < 0 ? -year + " BC" : year < 100 ? "AD " + Math.max(year, 1) : String(year));
 
   rail.innerHTML = [-1000, -500, 1, 500, 1000, 1500, 2000]
     .map((y) => `<span class="ft-tick" style="top:${place(y)}"><span>${label(y)}</span></span>`)

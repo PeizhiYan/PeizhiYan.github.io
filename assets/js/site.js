@@ -68,7 +68,12 @@
   const current = window.location.pathname.split("/").pop() || "index.html";
   const langToggle = document.querySelector(".lang-toggle");
   if (langToggle) {
-    if (current === "index_cn.html") {
+    if (body.hasAttribute("data-lang-switch")) {
+      // Pages holding both languages switch with ?lang=zh
+      const isChinese = document.documentElement.lang === "zh";
+      langToggle.setAttribute("href", isChinese ? current : current + "?lang=zh");
+      langToggle.textContent = isChinese ? "English" : "中文";
+    } else if (current === "index_cn.html") {
       langToggle.setAttribute("href", homeHref);
       langToggle.textContent = "English";
     } else {
@@ -81,7 +86,7 @@
     if (!href) return;
     const linkPath = href.split("#")[0];
     const linkName = linkPath.startsWith("/") ? linkPath.split("/").pop() : linkPath;
-    if (linkName === current) {
+    if (linkName === current && link !== langToggle) {
       link.classList.add("active");
     }
   });
