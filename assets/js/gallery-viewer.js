@@ -6,6 +6,12 @@
   const artworks = Array.from(document.querySelectorAll(".artwork"));
   if (!artworks.length) return;
 
+  // Text of a placard line, in the language of the page
+  const isChinese = document.documentElement.lang === "zh";
+  const textOf = function (el) {
+    return (el.querySelector(isChinese ? ".lang-zh" : ".lang-en") || el).textContent;
+  };
+
   const viewer = document.createElement("div");
   viewer.className = "viewer";
   viewer.hidden = true;
@@ -37,16 +43,16 @@
     art.style.setProperty("--ar", work.style.getPropertyValue("--ar"));
     art.setAttribute("data-frame", work.getAttribute("data-frame") || "");
     img.src = wallSrc;
-    img.alt = work.querySelector(".placard-title").textContent;
+    img.alt = textOf(work.querySelector(".placard-title"));
     const sharp = new Image();
     sharp.onload = function () {
       if (artworks[index] === work) img.src = viewSrc;
     };
     sharp.src = viewSrc;
 
-    title.textContent = work.querySelector(".placard-title").textContent;
+    title.textContent = textOf(work.querySelector(".placard-title"));
     const y = work.querySelector(".placard-year");
-    year.textContent = y ? y.textContent : "";
+    year.textContent = y ? textOf(y) : "";
     year.hidden = !y;
   };
 
@@ -106,7 +112,7 @@
   artworks.forEach(function (work, i) {
     work.tabIndex = 0;
     work.setAttribute("role", "button");
-    work.setAttribute("aria-label", "View " + work.querySelector(".placard-title").textContent);
+    work.setAttribute("aria-label", (isChinese ? "查看 " : "View ") + textOf(work.querySelector(".placard-title")));
     work.addEventListener("click", function (event) {
       if (event.target.closest("a")) return; // links on placards work normally
       open(i);

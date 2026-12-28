@@ -11,6 +11,8 @@
   const status = document.getElementById("albumStatus");
   const wide = window.matchMedia("(min-width: 820px)");
   const TURN_MS = 900;
+  const isChinese = document.documentElement.lang === "zh";
+  const theEnd = isChinese ? "全册完" : "The end";
 
   let book = null;
   let leaves = [];
@@ -33,9 +35,12 @@
     book.classList.toggle("at-end", current === leaves.length);
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === leaves.length;
-    if (current === 0) status.textContent = "Open the album";
-    else if (current === leaves.length) status.textContent = "The end";
-    else status.textContent = "Pages " + (current * 2 - 1) + "–" + current * 2;
+    if (current === 0) status.textContent = isChinese ? "翻开相册" : "Open the album";
+    else if (current === leaves.length) status.textContent = theEnd;
+    else {
+      const range = current * 2 - 1 + "–" + current * 2;
+      status.textContent = isChinese ? "第 " + range + " 页" : "Pages " + range;
+    }
   };
 
   const turn = function (step) {
@@ -99,8 +104,8 @@
     const i = rowIndex();
     prevBtn.disabled = i === 0;
     nextBtn.disabled = i === pages.length - 1;
-    status.textContent = i === 0 ? "Swipe to open" : i + " / " + (pages.length - 2);
-    if (i === pages.length - 1) status.textContent = "The end";
+    status.textContent = i === 0 ? (isChinese ? "滑动翻开" : "Swipe to open") : i + " / " + (pages.length - 2);
+    if (i === pages.length - 1) status.textContent = theEnd;
   };
 
   const slide = function (step) {

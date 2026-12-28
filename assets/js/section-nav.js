@@ -2,14 +2,15 @@
 (function () {
   const sections = Array.from(document.querySelectorAll("main > section[id]"));
   if (sections.length < 2) return;
+  const isChinese = document.documentElement.lang === "zh";
 
   const rail = document.createElement("nav");
   rail.className = "section-rail";
   rail.setAttribute("aria-label", "Page sections");
 
   const links = sections.map(function (section) {
-    const heading = section.querySelector("h2");
-    const label = section.getAttribute("data-nav-label") || (heading ? heading.textContent.trim() : section.id);
+    const heading = section.querySelector(isChinese ? "h2:not(.lang-en)" : "h2:not(.lang-zh)");
+    const label = (isChinese && section.getAttribute("data-nav-label-zh")) || section.getAttribute("data-nav-label") || (heading ? heading.textContent.trim() : section.id);
     const link = document.createElement("a");
     link.href = "#" + section.id;
     link.innerHTML = '<span class="rail-tick"></span><span class="rail-label"></span>';

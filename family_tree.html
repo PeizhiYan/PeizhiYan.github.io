@@ -10,7 +10,7 @@
     gtag('config', 'UA-151616505-1');
   </script>
 
-  <title>Family Tree - Peizhi Yan</title>
+  <title data-zh="颜子世系 - 颜培郅">Family Tree - Peizhi Yan</title>
   <link rel="apple-touch-icon" href="images/icons/icon-180.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1b4b9a">
@@ -21,13 +21,7 @@
   <link rel="stylesheet" href="assets/css/family-tree.css" />
   <link rel="alternate" hreflang="en" href="https://yan.auroratns.com/family_tree.html" />
   <link rel="alternate" hreflang="zh" href="https://yan.auroratns.com/family_tree.html?lang=zh" />
-  <script>
-    // family_tree.html?lang=zh shows the Chinese text (.ft-zh) instead of the English (.ft-en)
-    if (new URLSearchParams(location.search).get("lang") === "zh") {
-      document.documentElement.lang = "zh";
-      document.title = "颜子世系 - 颜培郅";
-    }
-  </script>
+  <script src="assets/js/lang.js"></script>
 </head>
 <body data-lang-switch>
   <div id="site-header"></div>

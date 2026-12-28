@@ -74,6 +74,18 @@ p {
   margin: 0 0 0.9rem;
 }
 
+/* Pages with both languages: ?lang=zh sets <html lang="zh"> and shows the Chinese */
+html:not([lang="zh"]) .lang-zh,
+html[lang="zh"] .lang-en {
+  display: none !important;
+}
+
+/* Chinese is not set in italics (captions, placards) */
+html[lang="zh"] .print figcaption,
+html[lang="zh"] .placard-title {
+  font-style: normal;
+}
+
 .skip-link {
   position: absolute;
   left: -999px;
@@ -154,6 +166,10 @@ p {
   border-bottom: 1px solid transparent;
 }
 
+.site-nav .lang-toggle {
+  font-weight: 700;
+}
+
 .site-nav a:hover,
 .site-nav a.active {
   color: var(--ink);
@@ -198,6 +214,7 @@ main {
 }
 
 .section > h2:first-child,
+.section > h2.lang-zh,
 .section > header > h2 {
   margin-bottom: 1.25rem;
 }
