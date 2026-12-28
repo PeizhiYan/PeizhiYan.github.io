@@ -175,6 +175,22 @@ main.ft .section > h2 {
   border-color: var(--accent);
 }
 
+/* Sketch portraits (images/family/): ink lines on a transparent ground */
+.ft-portrait {
+  width: 116px;
+  height: 116px;
+  margin: 0.2rem auto 0.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.ft-key .ft-portrait {
+  width: 140px;
+  height: 140px;
+  border: 0;
+}
+
 .ft-num {
   display: block;
   font-family: var(--serif);
