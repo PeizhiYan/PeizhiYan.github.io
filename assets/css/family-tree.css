@@ -526,7 +526,7 @@ main.ft .ft-era {
   height: 3.4rem;
   object-fit: contain;
   transform: translateY(-50%);
-  opacity: 0.27;
+  opacity: 0.16;
 }
 
 .ft-fold > summary:hover .ft-relic {
@@ -569,7 +569,7 @@ main.ft .ft-era {
     height: auto;
     max-height: 19rem;
     object-fit: contain;
-    opacity: 0.11;
+    opacity: 0.065;
   }
 
   .ft-scene figcaption {
@@ -580,7 +580,7 @@ main.ft .ft-era {
 
   .ft-scene a {
     color: var(--faint);
-    opacity: 0.55;
+    opacity: 0.4;
   }
 
   .ft-scene a:hover,
@@ -633,6 +633,7 @@ main.ft .ft-era {
     width: 2.4rem;
     height: 2.4rem;
     transform: none;
+    opacity: 0.27;
   }
 
   main.ft {
