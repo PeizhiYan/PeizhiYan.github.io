@@ -83,6 +83,117 @@ html .gn-now .gn-name {
   color: var(--muted);
 }
 
+/* The stone tablet in 3D (assets/js/tablet-viewer.js) */
+.gn-tablet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.gn-model {
+  margin: 0;
+}
+
+.gn-stage {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.gn-stage img,
+.gn-stage model-viewer {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The picture stays behind; the model fades in over it when ready */
+.gn-stage model-viewer {
+  --progress-bar-color: transparent;
+  background: var(--surface);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.gn-model.is-3d model-viewer {
+  opacity: 1;
+}
+
+.gn-progress {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  width: min(15rem, 80%);
+  padding: 0.55rem 0.9rem 0.7rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.gn-progress[hidden] {
+  display: none;
+}
+
+.gn-progress output {
+  font-variant-numeric: tabular-nums;
+}
+
+.gn-progress progress {
+  display: block;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  margin-top: 0.4rem;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.gn-progress progress::-webkit-progress-bar {
+  background: var(--border);
+}
+
+.gn-progress progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.gn-progress progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+.gn-failed,
+.gn-model.is-failed .gn-hint {
+  display: none;
+}
+
+.gn-model.is-failed .gn-failed {
+  display: inline;
+}
+
+.gn-model figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.gn-tablet blockquote {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
 .gn-scan {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
@@ -109,6 +220,11 @@ html .gn-now .gn-name {
   .gn-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.4rem;
+  }
+
+  .gn-tablet-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
   .gn-scan {
