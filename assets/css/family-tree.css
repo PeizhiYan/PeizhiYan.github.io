@@ -1,0 +1,467 @@
+/* Family Tree page (family_tree.html) */
+
+main.ft .section {
+  border-top: 0;
+  padding: 1.5rem 0 0;
+}
+
+main.ft .section > h2 {
+  margin-bottom: 1rem;
+}
+
+/* Title, with the link to the genealogy PDF beside it */
+.ft-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.ft-intro h1 {
+  margin: 0;
+}
+
+.ft-book {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.ft-book img {
+  width: 128px;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.ft-book > span > * {
+  display: block;
+}
+
+.ft-book span span {
+  color: var(--muted);
+}
+
+.ft-sources ul {
+  margin: 0 0 0.9rem;
+  padding-left: 1.2rem;
+}
+
+.ft-sources li {
+  margin-bottom: 0.4rem;
+}
+
+/* Foldable sections (all start folded except the last era) */
+.ft-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ft-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ft-fold > summary h2 {
+  margin: 0;
+}
+
+.ft-fold > summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+
+.ft-fold[open] > summary::after {
+  transform: translateY(-0.15rem) rotate(45deg);
+}
+
+.ft-fold > summary:hover h2 {
+  color: var(--accent);
+}
+
+.ft-fold[open] > summary {
+  margin-bottom: 1rem;
+}
+
+/* The tree: one .ft-row per generation, joined by .ft-edges (curves drawn in
+   percent of the width, so they follow the cards at any screen size) */
+.ft-tree {
+  --twig: #c3cad4;
+}
+
+.ft-row {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ft-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0.4rem;
+}
+
+/* Carries the branch down past taller neighbours */
+.ft-cell.ft-on::after {
+  content: "";
+  flex: 1;
+  width: 2px;
+  background: var(--twig);
+}
+
+.ft-cell.ft-on-main::after {
+  width: 3px;
+  background: var(--accent);
+}
+
+.ft-edges {
+  display: block;
+  width: 100%;
+  height: 34px;
+  overflow: visible;
+}
+
+.ft-edges path {
+  fill: none;
+  stroke: var(--twig);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.ft-edges .m {
+  stroke: var(--accent);
+  stroke-width: 3px;
+}
+
+.ft-edges .adopt {
+  stroke-dasharray: 5 4;
+}
+
+.ft-card {
+  max-width: 21rem;
+  padding: 0.5rem 0.8rem 0.55rem;
+  border: 1px solid var(--twig);
+  border-radius: 6px;
+  background: #fff;
+  text-align: center;
+}
+
+.ft-card.ft-main {
+  border-color: var(--accent);
+}
+
+.ft-num {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.ft-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.ft-name span {
+  display: inline-block;
+}
+
+/* A character missing from most fonts, built from its two halves */
+.ft-name .ft-char {
+  position: relative;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+}
+
+.ft-char i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-style: normal;
+  line-height: 1;
+  transform: scaleX(0.4);
+  transform-origin: left;
+}
+
+.ft-char i + i {
+  left: 0.36em;
+  transform: scaleX(0.64);
+}
+
+.ft-main .ft-name {
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.ft-main .ft-name span {
+  font-weight: 400;
+}
+
+.ft-note {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.ft-card.ft-key {
+  max-width: 30rem;
+  padding: 0.8rem 1.2rem 0.9rem;
+  background: var(--accent);
+}
+
+.ft-key .ft-name {
+  font-size: 1.4rem;
+}
+
+.ft-key .ft-num {
+  font-size: 1.4rem;
+}
+
+.ft-key .ft-num,
+.ft-key .ft-name,
+.ft-key .ft-note,
+.ft-key a {
+  color: #fff;
+}
+
+/* Reference links keep the text colour and are marked by a fine underline */
+.ft-card a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #9db4d3;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.ft-card a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.ft-key a:hover {
+  color: #fff;
+}
+
+.ft-date {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--accent);
+}
+
+.ft-key .ft-date {
+  color: #fff;
+}
+
+/* Timeline rail, fixed at the left (assets/js/family-timeline.js) */
+.ft-time {
+  position: fixed;
+  z-index: 10;
+  left: max(1.5rem, calc((100vw - var(--content-width)) / 2 - 5rem));
+  top: 6.5rem;
+  bottom: 3rem;
+  width: 2px;
+  background: #c3cad4;
+  pointer-events: none;
+}
+
+.ft-tick,
+.ft-now {
+  position: absolute;
+  left: 0;
+}
+
+.ft-tick::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 8px;
+  height: 2px;
+  background: #c3cad4;
+}
+
+.ft-tick span {
+  position: absolute;
+  left: 14px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 0.82rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.ft-now::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.ft-now span {
+  position: absolute;
+  left: 12px;
+  transform: translateY(-50%);
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  white-space: nowrap;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* No free margin: a slim rail in the gutter, with the year turned sideways */
+@media (max-width: 1139px) {
+  main.ft {
+    padding-left: 2.4rem;
+  }
+
+  .ft-time {
+    left: 1rem;
+    top: 5.5rem;
+    bottom: 2.5rem;
+  }
+
+  .ft-tick span,
+  .ft-now::before {
+    display: none;
+  }
+
+  .ft-tick::before {
+    left: -3px;
+  }
+
+  .ft-now span {
+    left: 1px;
+    padding: 0.45rem 0.2rem;
+    transform: translate(-50%, -50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    font-size: 0.8rem;
+  }
+}
+
+/* Era headings sit on the trunk */
+main.ft .ft-era {
+  padding-top: 0;
+}
+
+.ft-head {
+  padding: 0.6rem 0;
+  text-align: center;
+}
+
+.ft-head h2 {
+  margin: 0;
+}
+
+.ft-head p {
+  max-width: 40rem;
+  margin: 0.4rem auto 0;
+}
+
+/* Each era folds; the arrow is taken out of the flow so the title stays centred */
+.ft-era .ft-fold > summary {
+  position: relative;
+  margin: 0 auto;
+  padding: 0.6rem 1.6rem;
+}
+
+.ft-era .ft-fold > summary::after {
+  position: absolute;
+  right: 0.3rem;
+  top: 50%;
+  margin-top: -0.3rem;
+}
+
+.ft-head.ft-about {
+  padding-top: 0;
+}
+
+.ft-about p {
+  margin-top: 0;
+}
+
+/* A folded era keeps a short piece of trunk below its title */
+.ft-era:not(#modern) .ft-fold:not([open]) {
+  padding-bottom: 34px;
+  background: linear-gradient(var(--accent), var(--accent)) center bottom / 3px 34px no-repeat;
+}
+
+.ft-sources {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  main.ft {
+    padding-left: 1.7rem;
+    padding-right: 0.6rem;
+  }
+
+  .ft-time {
+    left: 0.75rem;
+  }
+
+  .ft-cell {
+    padding: 0 0.15rem;
+  }
+
+  .ft-card {
+    padding: 0.4rem 0.3rem;
+  }
+
+  .ft-name,
+  .ft-main .ft-name {
+    font-size: 0.95rem;
+  }
+
+  .ft-key .ft-name {
+    font-size: 1.25rem;
+  }
+
+  .ft-note {
+    font-size: 0.8rem;
+  }
+
+  /* Four across is tight on a phone */
+  .ft-row[style*="4"] .ft-card {
+    padding: 0.35rem 0.15rem;
+  }
+
+  .ft-row[style*="4"] .ft-name {
+    font-size: 0.82rem;
+  }
+
+  .ft-row[style*="4"] .ft-date,
+  .ft-row[style*="4"] .ft-note {
+    font-size: 0.74rem;
+  }
+}
